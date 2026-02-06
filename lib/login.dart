@@ -387,8 +387,8 @@ class AdminLoginScreen extends StatefulWidget {
 
 class _AdminLoginScreenState extends State<AdminLoginScreen> {
   final _form = GlobalKey<FormState>();
-  String email = '',
-      pw = ''; // small change here I changed staffID variable to email.
+  String staffId = '',
+      pw = ''; 
   bool loading = false;
 
   final _supabase = Supabase.instance.client;
@@ -399,7 +399,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
 
     try {
       final auth = await _supabase.auth.signInWithPassword(
-        email: email, // small change here I changed staffID variable to email.
+        email: staffId, 
         password: pw,
       );
 
@@ -460,7 +460,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
               children: [
                 TextFormField(
                   decoration: _authInput(loc.staffId),
-                  onChanged: (v) => email = v
+                  onChanged: (v) => staffId = v
                       .trim(), // small change here I changed staffID variable to email.
                 ),
                 const SizedBox(height: 12),
