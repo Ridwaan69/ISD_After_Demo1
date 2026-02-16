@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'; // SUPABASE ADDITION
 import 'app_localizations.dart';
 import 'app_bottom_bar.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:seafeast_demo/orders_listener.dart';
+import 'notifications_service.dart';
 
 const kAqua = Color(0xFFBDEDF0);
 const kDeepBlue = Color(0xFF146C72);
@@ -25,7 +28,60 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    _fetchUserName(); // FETCH FIRST & LAST NAME & role
+    _fetchUserName();
+    requestNotificationPermission(); // ask user
+    OrderListener.start();
+    // Initialize local notifications first
+    NotificationService.init();
+
+    // Start listening for real-time notifications
+    _startNotificationListener();
+  }
+
+  late RealtimeChannel _notificationChannel;
+
+  void _startNotificationListener() {
+    final userId = Supabase.instance.client.auth.currentUser!.id;
+
+    _notificationChannel = Supabase.instance.client
+        .channel('notifications-$userId')
+        .onPostgresChanges(
+          event: PostgresChangeEvent.insert,
+          schema: 'public',
+          table: 'notifications',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'user_id',
+            value: userId,
+          ),
+          callback: (payload) {
+            debugPrint('🔥 CALLBACK FIRED');
+            debugPrint('Payload: ${payload.newRecord}');
+
+            final message = payload.newRecord['message'];
+
+            NotificationService.showNotification(
+              title: 'Order Update',
+              body: message,
+            );
+          },
+        )
+        .subscribe((status, error) {
+          debugPrint('📡 Realtime status: $status');
+          if (error != null) {
+            debugPrint('❌ Realtime error: $error');
+          }
+        });
+  }
+
+  Future<void> requestNotificationPermission() async {
+    final status = await Permission.notification.request();
+
+    if (status.isGranted) {
+      print("Notification permission granted");
+    } else {
+      print("Notification permission denied");
+    }
   }
 
   Future<void> _fetchUserName() async {

@@ -24,7 +24,8 @@ import 'reserve_table_screen.dart';
 //New imports for Option C features
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'orders.dart';
-import 'admin_orders.dart';
+
+import 'package:seafeast_demo/notifications_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,7 +35,7 @@ Future<void> main() async {
     anonKey:
         'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRyZ2ZjdXhkdm51YW5zc21tanJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAxOTc2NDYsImV4cCI6MjA4NTc3MzY0Nn0.LrjOkTaloRCfVzGiQcE7a_Txp30yOLTKK50cRJWglhw', // supabase anon key
   );
-
+  await NotificationService.init();
   runApp(const App());
 }
 

@@ -47,42 +47,52 @@ class AuthCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
     return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: Card(
-          margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
-          color: _aqua,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(22, 26, 22, 18),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: _deepBlue,
-                  ),
+      child: SingleChildScrollView(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Card(
+              margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
+              color: _aqua,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(22, 26, 22, 18),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: _deepBlue,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const Icon(
+                      Icons.account_circle_outlined,
+                      size: 96,
+                      color: _deepBlue,
+                    ),
+                    const SizedBox(height: 12),
+                    form,
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: onPrimary,
+                      child: Text(primaryText),
+                    ),
+                    const SizedBox(height: 8),
+                    OutlinedButton(onPressed: onBack, child: Text(loc.backBtn)),
+                    if (footer != null) ...[
+                      const SizedBox(height: 10),
+                      footer!,
+                    ],
+                  ],
                 ),
-                const SizedBox(height: 12),
-                const Icon(
-                  Icons.account_circle_outlined,
-                  size: 96,
-                  color: _deepBlue,
-                ),
-                const SizedBox(height: 12),
-                form,
-                const SizedBox(height: 16),
-                FilledButton(onPressed: onPrimary, child: Text(primaryText)),
-                const SizedBox(height: 8),
-                OutlinedButton(onPressed: onBack, child: Text(loc.backBtn)),
-                if (footer != null) ...[const SizedBox(height: 10), footer!],
-              ],
+              ),
             ),
           ),
         ),
@@ -318,7 +328,12 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
 
       if (!mounted) return;
       setState(() => loading = false);
-      Navigator.pushReplacementNamed(context, '/home');
+      //Once logged in, when pressing back , it should not go back to login screen!
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        '/home',
+        (route) => false, // removes all previous routes
+      );
     } catch (e) {
       if (!mounted) return;
       setState(() => loading = false);
@@ -387,8 +402,7 @@ class AdminLoginScreen extends StatefulWidget {
 
 class _AdminLoginScreenState extends State<AdminLoginScreen> {
   final _form = GlobalKey<FormState>();
-  String staffId = '',
-      pw = ''; 
+  String staffId = '', pw = '';
   bool loading = false;
 
   final _supabase = Supabase.instance.client;
@@ -399,7 +413,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
 
     try {
       final auth = await _supabase.auth.signInWithPassword(
-        email: staffId, 
+        email: staffId,
         password: pw,
       );
 
