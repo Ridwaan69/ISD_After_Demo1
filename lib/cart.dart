@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'cart_provider.dart';
 import 'app_localizations.dart';
+import 'package:seafeast_demo/table_session_provider.dart';
 
 const kAqua = Color(0xFFBDEDF0);
 const kDeepBlue = Color(0xFF146C72);
@@ -39,6 +40,7 @@ class _CartBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
     final cart = context.watch<CartProvider>();
+    final tableCode = context.watch<TableSessionProvider>().tableCode; // 
     final lines = cart.lines;
 
     if (lines.isEmpty) return _EmptyCart(loc: loc);
@@ -49,6 +51,29 @@ class _CartBody extends StatelessWidget {
 
     return Column(
       children: [
+        //  TABLE BANNER AT TOP OF CART UI
+        if (tableCode != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.table_restaurant),
+                  const SizedBox(width: 10),
+                  Text(
+                    'Table: $tableCode',
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
@@ -89,6 +114,7 @@ class _CartBody extends StatelessWidget {
     );
   }
 }
+
 
 class _ItemCard extends StatelessWidget {
   final String name;

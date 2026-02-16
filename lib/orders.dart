@@ -108,14 +108,15 @@ class _OrdersScreenState extends State<OrdersScreen> {
                       return ListTile(
                         title: Text(item['name'] ?? 'Unnamed Item'),
                         subtitle: Text(
-                          'Qty: ${item['quantity'] ?? 0}${options.isNotEmpty ? ' | $options' : ''}',
+                          'Qty: ${item['quantity'] ?? 0}' +
+                              (options.isNotEmpty ? ' | $options' : ''),
                         ),
                         trailing: Text(
                           'Rs ${price.toStringAsFixed(2)}',
                           style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       );
-                    }),
+                    }).toList(),
                   ],
                 ),
               );

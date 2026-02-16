@@ -115,45 +115,24 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
 
   Future<void> _updateStatus(String orderId, String status) async {
     if (orderId.isEmpty) return;
-
     try {
-      // 1️⃣ Show loading dialog
       showDialog(
         context: context,
         barrierDismissible: false,
         builder: (_) => const Center(child: CircularProgressIndicator()),
       );
 
-      // 2️⃣ Update order status and return updated row
-      final updateResponse = await supabase
+      await supabase
           .from('orders')
           .update({'status': status.toLowerCase()})
-          .eq('id', orderId)
-          .select()
-          .single();
+          .eq('id', orderId);
 
-      // 3️⃣ Insert notification for the customer
-      final customerId = updateResponse['user_id'];
-      final orderNumber = updateResponse['order_number'];
-
-      if (customerId != null) {
-        await supabase.from('notifications').insert({
-          'user_id': customerId,
-          'order_id': orderId,
-          'message': 'Your order #$orderNumber has been completed!',
-          'read': false,
-        });
-      }
-
-      // 4️⃣ Close loading dialog
-      Navigator.of(context).pop();
-
-      // 5️⃣ Refresh order list
+      Navigator.of(context).pop(); // remove loading
       setState(() {
         _ordersFuture = _fetchAllOrders();
       });
     } catch (e) {
-      Navigator.of(context).pop(); // remove loading
+      Navigator.of(context).pop();
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('Failed to update status: $e')));
@@ -289,7 +268,8 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
                           style: const TextStyle(color: Colors.black87),
                         ),
                         subtitle: Text(
-                          'Qty: ${item['quantity'] ?? 0}${options.isNotEmpty ? ' | $options' : ''}',
+                          'Qty: ${item['quantity'] ?? 0}' +
+                              (options.isNotEmpty ? ' | $options' : ''),
                           style: const TextStyle(color: Colors.black54),
                         ),
                         trailing: Text(
@@ -300,7 +280,7 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
                           ),
                         ),
                       );
-                    }),
+                    }).toList(),
                   ],
                 ),
               );

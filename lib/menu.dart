@@ -8,6 +8,9 @@ import '/app_bottom_bar.dart';
 //import for option C
 import 'bestselling_dishes.dart';
 
+//import for option D
+import 'package:seafeast_demo/table_session_provider.dart';
+
 const kAqua = Color(0xFFBDEDF0);
 const kDeepBlue = Color(0xFF146C72);
 
@@ -469,6 +472,7 @@ class MenuScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
+    final tableCode = context.watch<TableSessionProvider>().tableCode;
 
     return DefaultTabController(
       length: 4,
@@ -507,7 +511,26 @@ class MenuScreen extends StatelessWidget {
                 ],
               ),
             ),
-
+            if (tableCode != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.table_restaurant),
+                      const SizedBox(width: 10),
+                      Text('Table: $tableCode',
+                          style: const TextStyle(fontWeight: FontWeight.w600)),
+                    ],
+                  ),
+                ),
+              ),
             const Expanded(
               child: TabBarView(
                 children: [
@@ -661,7 +684,6 @@ class _MenuCardState extends State<_MenuCard> {
               style: const TextStyle(color: Color(0xFFE67E22), fontSize: 12.5),
             ),
             const SizedBox(height: 8),
-
             for (final g in d.choices) ...[
               Text(
                 g.title,
@@ -699,7 +721,6 @@ class _MenuCardState extends State<_MenuCard> {
               ),
               const SizedBox(height: 10),
             ],
-
             Row(
               children: [
                 Text(
@@ -721,7 +742,6 @@ class _MenuCardState extends State<_MenuCard> {
                 const Spacer(),
               ],
             ),
-
             const Spacer(),
             SizedBox(
               width: double.infinity,
@@ -735,17 +755,17 @@ class _MenuCardState extends State<_MenuCard> {
                   final addedQty = qty;
 
                   context.read<CartProvider>().add(
-                    MenuItem(
-                      id: d.id,
-                      name: d.name,
-                      price: d.price,
-                      imageUrl: d.image,
-                      category: '',
-                      options: const [],
-                    ),
-                    qty: addedQty,
-                    selected: selected,
-                  );
+                        MenuItem(
+                          id: d.id,
+                          name: d.name,
+                          price: d.price,
+                          imageUrl: d.image,
+                          category: '',
+                          options: const [],
+                        ),
+                        qty: addedQty,
+                        selected: selected,
+                      );
 
                   setState(() => qty = 1);
 

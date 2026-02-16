@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'cart_provider.dart';
 import '/app_bottom_bar.dart';
 import 'app_localizations.dart';
+import 'package:seafeast_demo/table_session_provider.dart';
 
 //import for option A
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -27,6 +28,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
     final subtotal = context.watch<CartProvider>().subtotal;
+    final tableCode = context.watch<TableSessionProvider>().tableCode;
+
     const currency = 'Rs ';
     const deliveryCharge = 50.0;
     const discount = 0.0;
@@ -45,6 +48,34 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
         children: [
           const SizedBox(height: 6),
+
+          if (tableCode != null && tableCode.isNotEmpty)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.table_restaurant, size: 18),
+                    const SizedBox(width: 10),
+                    Text(
+                      'Table: $tableCode',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+          if (tableCode != null && tableCode.isNotEmpty)
+            const SizedBox(height: 14),
+
           Text(
             loc.paymentOption,
             style: const TextStyle(fontWeight: FontWeight.w600),
@@ -239,6 +270,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             'user_id': user.id,
                             'total': total,
                             'status': 'pending',
+                            'table_code': tableCode,
                           })
                           .select()
                           .single();
@@ -262,9 +294,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             )
                             .toList();
 
-                        await supabase
-                            .from('order_items')
-                            .insert(itemsToInsert);
+                        await supabase.from('order_items').insert(itemsToInsert);
                       }
                     }
                   } catch (e) {
@@ -275,6 +305,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   // ---------------------------------------------------------------- //
 
                   context.read<CartProvider>().clear();
+                  context.read<TableSessionProvider>().clearTable();
+
                   if (!mounted) return;
                   await showDialog<void>(
                     context: context,
@@ -471,8 +503,8 @@ class _AddCardScreenState extends State<AddCardScreen> {
                         decoration: _input('mm/yyyy'),
                         validator: (v) =>
                             (v == null || !RegExp(r'^\d{2}/\d{4}$').hasMatch(v))
-                            ? loc.invalidDate
-                            : null,
+                                ? loc.invalidDate
+                                : null,
                       ),
                     ],
                   ),
@@ -530,15 +562,16 @@ class _AddCardScreenState extends State<AddCardScreen> {
   }
 
   InputDecoration _input(String hint) => InputDecoration(
-    hintText: hint,
-    filled: true,
-    fillColor: Colors.white,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: BorderSide.none,
-    ),
-  );
+        hintText: hint,
+        filled: true,
+        fillColor: Colors.white,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
+        ),
+      );
 }
 
 /* ---------- small widgets & formatters ---------- */
