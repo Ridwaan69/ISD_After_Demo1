@@ -9,20 +9,20 @@ const _aqua = Color(0xFFBDEDF0);
 const _deepBlue = Color(0xFF146C72);
 
 InputDecoration _authInput(String label) => InputDecoration(
-  labelText: label,
-  filled: true,
-  fillColor: Colors.white,
-  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: const BorderSide(color: Color(0xFFDFE9EB)),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: const BorderSide(color: _deepBlue, width: 1.6),
-  ),
-);
+      labelText: label,
+      filled: true,
+      fillColor: Colors.white,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Color(0xFFDFE9EB)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: _deepBlue, width: 1.6),
+      ),
+    );
 
 /* ================= AUTH CARD (UNCHANGED) ================= */
 
@@ -47,42 +47,50 @@ class AuthCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
     return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: Card(
-          margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
-          color: _aqua,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(22, 26, 22, 18),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    color: _deepBlue,
-                  ),
+      child: SingleChildScrollView(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Card(
+              margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
+              color: _aqua,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(22, 26, 22, 18),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: _deepBlue,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const Icon(
+                      Icons.account_circle_outlined,
+                      size: 96,
+                      color: _deepBlue,
+                    ),
+                    const SizedBox(height: 12),
+                    form,
+                    const SizedBox(height: 16),
+                    FilledButton(
+                        onPressed: onPrimary, child: Text(primaryText)),
+                    const SizedBox(height: 8),
+                    OutlinedButton(onPressed: onBack, child: Text(loc.backBtn)),
+                    if (footer != null) ...[
+                      const SizedBox(height: 10),
+                      footer!
+                    ],
+                  ],
                 ),
-                const SizedBox(height: 12),
-                const Icon(
-                  Icons.account_circle_outlined,
-                  size: 96,
-                  color: _deepBlue,
-                ),
-                const SizedBox(height: 12),
-                form,
-                const SizedBox(height: 16),
-                FilledButton(onPressed: onPrimary, child: Text(primaryText)),
-                const SizedBox(height: 8),
-                OutlinedButton(onPressed: onBack, child: Text(loc.backBtn)),
-                if (footer != null) ...[const SizedBox(height: 10), footer!],
-              ],
+              ),
             ),
           ),
         ),
@@ -106,116 +114,109 @@ class LandingScreen extends StatelessWidget {
       backgroundColor: _aqua,
       body: SafeArea(
         child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const SizedBox(height: 20),
-
-                  Container(
-                    width: 110,
-                    height: 110,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white,
-                    ),
-                    alignment: Alignment.center,
-                    child: const Text(
-                      'Sea\nFeast',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: _deepBlue,
-                        fontWeight: FontWeight.w900,
-                        fontSize: 18,
-                        letterSpacing: 1,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 18),
-
-                  Text(
-                    _getWelcomeText(
-                      languageProvider.currentLocale.languageCode,
-                    ),
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: _deepBlue,
-                    ),
-                  ),
-
-                  const SizedBox(height: 28),
-
-                  FilledButton(
-                    onPressed: () =>
-                        Navigator.pushNamed(context, '/login/customer'),
-                    child: Text(
-                      _getCustomerText(
-                        languageProvider.currentLocale.languageCode,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  FilledButton(
-                    onPressed: () =>
-                        Navigator.pushNamed(context, '/login/admin'),
-                    child: Text(
-                      _getAdminText(
-                        languageProvider.currentLocale.languageCode,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 20),
-
-                  Align(
-                    alignment: Alignment.topRight,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
+          child: SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 20),
+                    Container(
+                      width: 110,
+                      height: 110,
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: _deepBlue.withOpacity(0.3)),
                       ),
-                      child: DropdownButton<String>(
-                        value: languageProvider.currentLocale.languageCode,
-                        icon: const Icon(
-                          Icons.arrow_drop_down,
+                      alignment: Alignment.center,
+                      child: const Text(
+                        'Sea\nFeast',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
                           color: _deepBlue,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 18,
+                          letterSpacing: 1,
                         ),
-                        underline: const SizedBox(),
-                        items: const [
-                          DropdownMenuItem(
-                            value: 'fr',
-                            child: Text('🇫🇷 Français'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'en',
-                            child: Text('🇬🇧 English'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'es',
-                            child: Text('🇪🇸 Español'),
-                          ),
-                        ],
-                        onChanged: (value) {
-                          if (value != null) {
-                            languageProvider.changeLanguage(value);
-                          }
-                        },
                       ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 18),
+                    Text(
+                      _getWelcomeText(
+                        languageProvider.currentLocale.languageCode,
+                      ),
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: _deepBlue,
+                      ),
+                    ),
+                    const SizedBox(height: 28),
+                    FilledButton(
+                      onPressed: () =>
+                          Navigator.pushNamed(context, '/login/customer'),
+                      child: Text(
+                        _getCustomerText(
+                          languageProvider.currentLocale.languageCode,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: () =>
+                          Navigator.pushNamed(context, '/login/admin'),
+                      child: Text(
+                        _getAdminText(
+                          languageProvider.currentLocale.languageCode,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: _deepBlue.withOpacity(0.3)),
+                        ),
+                        child: DropdownButton<String>(
+                          value: languageProvider.currentLocale.languageCode,
+                          icon: const Icon(
+                            Icons.arrow_drop_down,
+                            color: _deepBlue,
+                          ),
+                          underline: const SizedBox(),
+                          items: const [
+                            DropdownMenuItem(
+                              value: 'fr',
+                              child: Text('🇫🇷 Français'),
+                            ),
+                            DropdownMenuItem(
+                              value: 'en',
+                              child: Text('🇬🇧 English'),
+                            ),
+                            DropdownMenuItem(
+                              value: 'es',
+                              child: Text('🇪🇸 Español'),
+                            ),
+                          ],
+                          onChanged: (value) {
+                            if (value != null) {
+                              languageProvider.changeLanguage(value);
+                            }
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -318,7 +319,11 @@ class _CustomerLoginScreenState extends State<CustomerLoginScreen> {
 
       if (!mounted) return;
       setState(() => loading = false);
-      Navigator.pushReplacementNamed(context, '/home');
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        '/home',
+        (route) => false, // removes all previous routes
+      );
     } catch (e) {
       if (!mounted) return;
       setState(() => loading = false);
@@ -387,8 +392,7 @@ class AdminLoginScreen extends StatefulWidget {
 
 class _AdminLoginScreenState extends State<AdminLoginScreen> {
   final _form = GlobalKey<FormState>();
-  String staffId = '',
-      pw = ''; 
+  String staffId = '', pw = '';
   bool loading = false;
 
   final _supabase = Supabase.instance.client;
@@ -399,7 +403,7 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
 
     try {
       final auth = await _supabase.auth.signInWithPassword(
-        email: staffId, 
+        email: staffId,
         password: pw,
       );
 
@@ -419,7 +423,11 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
 
       if (!mounted) return;
       setState(() => loading = false);
-      Navigator.pushReplacementNamed(context, '/home');
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        '/home',
+        (route) => false, // removes all previous routes
+      );
     } catch (e) {
       if (!mounted) return;
       setState(() => loading = false);
@@ -444,16 +452,6 @@ class _AdminLoginScreenState extends State<AdminLoginScreen> {
           onBack: () => Navigator.pop(context),
           onPrimary: loading ? () {} : _submit,
           primaryText: loading ? loc.signingIn : loc.login,
-          footer: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(loc.dontHaveAccount),
-              TextButton(
-                onPressed: () => Navigator.pushNamed(context, '/signup'),
-                child: Text(loc.signUpSmall),
-              ),
-            ],
-          ),
           form: Form(
             key: _form,
             child: Column(

@@ -67,7 +67,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Shellfish, Gluten',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Tartar Sauce', 'Extra Lemon', 'Marinara Sauce'],
         ),
         ChoiceGroup(
@@ -86,7 +86,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Shellfish',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Cocktail Sauce', 'Extra Lemon', 'Avocado'],
         ),
       ],
@@ -100,7 +100,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Shellfish, Gluten',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Remoulade', 'Lemon Wedge', 'Side Salad'],
         ),
       ],
@@ -114,7 +114,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Shellfish, Dairy',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Oysters', 'Extra Bacon', 'Extra Spinach'],
         ),
       ],
@@ -128,7 +128,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Shellfish, Dairy',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Oysters', 'Extra Bacon', 'Extra Spinach'],
         ),
       ],
@@ -142,7 +142,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Gluten, Dairy',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Garlic', 'Cheese Topping', 'Herb Butter'],
         ),
       ],
@@ -158,7 +158,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Shellfish',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Garlic Butter', 'Extra Lemon', 'Chili Flakes'],
         ),
         ChoiceGroup(
@@ -177,7 +177,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Fish',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Lemon Butter Sauce', 'Dill Sauce', 'Extra Herbs'],
         ),
         ChoiceGroup(
@@ -196,7 +196,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Shellfish, Dairy',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Garlic', 'Parmesan Cheese', 'Red Pepper Flakes'],
         ),
         ChoiceGroup(
@@ -215,7 +215,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Fish, Gluten',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Tartar Sauce', 'Malt Vinegar', 'Lemon Wedge'],
         ),
       ],
@@ -229,7 +229,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Shellfish, Gluten',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Seafood', 'Lemon Wedge', 'Extra Saffron'],
         ),
         ChoiceGroup(
@@ -248,7 +248,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Shellfish, Dairy',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Mushrooms', 'Parmesan Crust', 'Fresh Herbs'],
         ),
       ],
@@ -264,7 +264,7 @@ final _sections = <MenuSectionData>[
       allergens: 'None',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Mint', 'Strawberry Puree', 'Raspberry Flavor'],
         ),
         ChoiceGroup(
@@ -283,7 +283,7 @@ final _sections = <MenuSectionData>[
       allergens: 'None',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Lemon', 'Mint Leaves', 'Peach Flavor'],
         ),
         ChoiceGroup(
@@ -302,7 +302,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Dairy',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Coconut', 'Protein Powder', 'Chia Seeds'],
         ),
         ChoiceGroup(
@@ -321,7 +321,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Gluten',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Chilled Glass', 'Lemon Wedge', 'Salt Rim'],
         ),
       ],
@@ -350,7 +350,7 @@ final _sections = <MenuSectionData>[
       allergens: 'None',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Fruit', 'Mint Garnish', 'Sugar Rim'],
         ),
         ChoiceGroup(
@@ -371,7 +371,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Dairy, Gluten',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Whipped Cream', 'Lime Zest', 'Extra Crust'],
         ),
       ],
@@ -385,7 +385,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Dairy, Gluten, Eggs',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Ice Cream', 'Chocolate Sauce', 'Fresh Berries'],
         ),
       ],
@@ -399,7 +399,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Dairy, Gluten',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: [
             'Extra Berry Compote',
             'Whipped Cream',
@@ -417,7 +417,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Dairy, Eggs',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Caramelized Top', 'Fresh Berries', 'Mint Garnish'],
         ),
       ],
@@ -431,7 +431,7 @@ final _sections = <MenuSectionData>[
       allergens: 'None',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Scoop', 'Fresh Fruit', 'Mint Garnish'],
         ),
       ],
@@ -445,7 +445,7 @@ final _sections = <MenuSectionData>[
       allergens: 'Dairy',
       choices: [
         ChoiceGroup(
-          title: 'Customizations',
+          title: 'Add-ons (Optional) — Select up to 3',
           options: ['Extra Toppings', 'Whipped Cream', 'Cherry on Top'],
         ),
       ],
@@ -481,7 +481,7 @@ class MenuScreen extends StatelessWidget {
         appBar: AppBar(
           backgroundColor: kAqua,
           centerTitle: true,
-          title: Text('SEAFEAST ${loc.menu}'),
+          title: Text('SeaFeast ${loc.menu}'),
         ),
         bottomNavigationBar: AppBottomBar(activeIndex: 0),
         body: Column(
@@ -556,7 +556,10 @@ class _SectionView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final section = _byTitle(sectionTitle);
+    final section = _sections.firstWhere(
+      (s) => s.title == sectionTitle,
+      orElse: () => MenuSectionData(sectionTitle, []),
+    );
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -581,25 +584,30 @@ class _SectionView extends StatelessWidget {
           builder: (context, c) {
             final w = c.maxWidth;
             final cross = w >= 980 ? 3 : (w >= 660 ? 2 : 1);
+            final cardWidth = w / cross - 16 * (cross - 1) / cross; // spacing
+            final cardHeight = _adaptiveCardHeight(context);
+            final aspectRatio = cardWidth / cardHeight;
 
-            final gridDelegate = cross == 1
-                ? SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 1,
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    mainAxisExtent: _adaptiveCardHeight(context),
-                  )
-                : SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: cross,
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    childAspectRatio: (cross == 3 ? 0.70 : 0.78),
-                  );
+            if (cross == 1) {
+              // Single column: use ListView
+              return ListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: section.items.length,
+                itemBuilder: (_, i) => _MenuCard(section.items[i]),
+              );
+            }
 
+            // Multi-column: GridView
             return GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: gridDelegate,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: cross,
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
+                childAspectRatio: aspectRatio, // adjust slightly to look good
+              ),
               itemCount: section.items.length,
               itemBuilder: (_, i) => _MenuCard(section.items[i]),
             );
@@ -679,18 +687,61 @@ class _MenuCardState extends State<_MenuCard> {
               style: const TextStyle(color: Colors.black87, fontSize: 13.5),
             ),
             const SizedBox(height: 6),
-            Text(
-              '${loc.allergens}: ${d.allergens}',
-              style: const TextStyle(color: Color(0xFFE67E22), fontSize: 12.5),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF3E6), // very light orange background
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: const Color(0xFFFFD8B5), // soft orange border
+                  width: 1,
+                ),
+              ),
+              child: RichText(
+                text: TextSpan(
+                  style: const TextStyle(fontSize: 12.5),
+                  children: [
+                    const TextSpan(
+                      text: 'Allergens: ',
+                      style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFFE65100)),
+                    ),
+                    TextSpan(
+                      text: d.allergens,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFFE65100)),
+                    ),
+                  ],
+                ),
+              ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 20),
             for (final g in d.choices) ...[
-              Text(
-                g.title,
-                style: const TextStyle(
-                  color: kDeepBlue,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13,
+              RichText(
+                text: TextSpan(
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  children: g.title.contains('—')
+                      ? [
+                          TextSpan(
+                            text: '${g.title.split('—').first.trim()} ',
+                            style: const TextStyle(color: Colors.black),
+                          ),
+                          TextSpan(
+                            text: '— ${g.title.split('—').last.trim()}',
+                            style: const TextStyle(color: kDeepBlue),
+                          ),
+                        ]
+                      : [
+                          TextSpan(
+                            text: g.title,
+                            style: const TextStyle(color: Colors.black),
+                          ),
+                        ],
                 ),
               ),
               const SizedBox(height: 6),
@@ -710,12 +761,54 @@ class _MenuCardState extends State<_MenuCard> {
                     : g.options.map((o) {
                         final set = multi[g.title]!;
                         final selected = set.contains(o);
-                        return FilterChip(
-                          label: Text(o),
-                          selected: selected,
-                          onSelected: (sel) => setState(() {
-                            sel ? set.add(o) : set.remove(o);
+
+                        return GestureDetector(
+                          onTap: () => setState(() {
+                            if (selected) {
+                              set.remove(o);
+                            } else {
+                              set.add(o);
+                            }
                           }),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: selected
+                                  ? kDeepBlue.withOpacity(0.08)
+                                  : Colors.white,
+                              borderRadius: BorderRadius.circular(6),
+                              border: Border.all(
+                                color:
+                                    selected ? kDeepBlue : Colors.grey.shade400,
+                                width: 1,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Checkbox(
+                                  value: selected,
+                                  activeColor: kDeepBlue,
+                                  visualDensity: VisualDensity.compact,
+                                  onChanged: (val) => setState(() {
+                                    if (val == true) {
+                                      set.add(o);
+                                    } else {
+                                      set.remove(o);
+                                    }
+                                  }),
+                                ),
+                                Text(
+                                  o,
+                                  style: const TextStyle(
+                                    fontSize: 13.5,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         );
                       }).toList(),
               ),
@@ -727,22 +820,92 @@ class _MenuCardState extends State<_MenuCard> {
                   loc.quantity,
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
-                const SizedBox(width: 8),
-                IconButton(
-                  icon: const Icon(Icons.remove_circle_outline),
-                  onPressed: () => setState(() {
-                    if (qty > 1) qty--;
-                  }),
-                ),
-                Text('$qty', style: const TextStyle(fontSize: 16)),
-                IconButton(
-                  icon: const Icon(Icons.add_circle_outline),
-                  onPressed: () => setState(() => qty++),
+                const SizedBox(width: 12),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF2F6F7), // light grey background
+                    borderRadius: BorderRadius.circular(30),
+                    border: Border.all(
+                      color: Colors.grey.shade300,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Minus Button
+                      InkWell(
+                        onTap: () {
+                          setState(() {
+                            if (qty > 1) qty--;
+                          });
+                        },
+                        borderRadius: BorderRadius.circular(20),
+                        child: Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: const Color(
+                                0xFFFDFDFD), // slightly stronger white
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.08),
+                                blurRadius: 4,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                            border: Border.all(
+                              color: Colors.grey.shade300,
+                              width: 1,
+                            ),
+                          ),
+                          child: const Icon(
+                            Icons.remove,
+                            size: 18,
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(width: 14),
+
+                      // Quantity Number
+                      Text(
+                        '$qty',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+
+                      const SizedBox(width: 23),
+
+                      // Plus Button
+                      InkWell(
+                        onTap: () {
+                          setState(() => qty++);
+                        },
+                        borderRadius: BorderRadius.circular(20),
+                        child: Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: kDeepBlue, // teal button like image
+                          ),
+                          child: const Icon(
+                            Icons.add,
+                            size: 18,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const Spacer(),
               ],
             ),
-            const Spacer(),
+            const SizedBox(height: 15),
             SizedBox(
               width: double.infinity,
               child: FilledButton(

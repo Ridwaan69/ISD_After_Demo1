@@ -7,6 +7,11 @@ import 'app_localizations.dart';
 import 'app_bottom_bar.dart';
 import 'package:seafeast_demo/table_session_provider.dart';
 
+//for push notif
+import 'notifications_service.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'orders_listener.dart';
+
 const kAqua = Color(0xFFBDEDF0);
 const kDeepBlue = Color(0xFF146C72);
 
@@ -30,6 +35,59 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     _fetchUserName();
+    requestNotificationPermission(); // ask user
+    OrderListener.start();
+    // Initialize local notifications first
+    NotificationService.init();
+
+    // Start listening for real-time notifications
+    _startNotificationListener();
+  }
+
+  late RealtimeChannel _notificationChannel;
+
+  void _startNotificationListener() {
+    final userId = Supabase.instance.client.auth.currentUser!.id;
+
+    _notificationChannel = Supabase.instance.client
+        .channel('notifications-$userId')
+        .onPostgresChanges(
+          event: PostgresChangeEvent.insert,
+          schema: 'public',
+          table: 'notifications',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'user_id',
+            value: userId,
+          ),
+          callback: (payload) {
+            debugPrint('🔥 CALLBACK FIRED');
+            debugPrint('Payload: ${payload.newRecord}');
+
+            final message = payload.newRecord['message'];
+
+            NotificationService.showNotification(
+              title: 'Order Update',
+              body: message,
+            );
+          },
+        )
+        .subscribe((status, error) {
+      debugPrint('📡 Realtime status: $status');
+      if (error != null) {
+        debugPrint('❌ Realtime error: $error');
+      }
+    });
+  }
+
+  Future<void> requestNotificationPermission() async {
+    final status = await Permission.notification.request();
+
+    if (status.isGranted) {
+      print("Notification permission granted");
+    } else {
+      print("Notification permission denied");
+    }
   }
 
   Future<void> _fetchUserName() async {
@@ -132,51 +190,53 @@ class _HomePageState extends State<HomePage> {
         title: Text(loc.home),
       ),
       body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _PillActionButton(
-                  icon: Icons.restaurant_menu,
-                  label: loc.browseMenu,
-                  routeName: '/menu',
-                ),
-                const SizedBox(height: 22),
-                _PillActionButton(
-                  icon: Icons.event_seat,
-                  label: loc.reserveTable,
-                  routeName: '/reserve',
-                ),
+        child: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _PillActionButton(
+                    icon: Icons.restaurant_menu,
+                    label: loc.browseMenu,
+                    routeName: '/menu',
+                  ),
+                  const SizedBox(height: 22),
+                  _PillActionButton(
+                    icon: Icons.event_seat,
+                    label: loc.reserveTable,
+                    routeName: '/reserve',
+                  ),
 
-                // ✅ SCAN TABLE QR (same pill style)
-                const SizedBox(height: 22),
-                _PillActionButton(
-                  icon: Icons.qr_code_scanner,
-                  label: 'Scan Table QR',
-                  onPressed: () => _scanTableAndGoToMenu(context),
-                ),
+                  // ✅ SCAN TABLE QR (same pill style)
+                  const SizedBox(height: 22),
+                  _PillActionButton(
+                    icon: Icons.qr_code_scanner,
+                    label: 'Scan Table QR',
+                    onPressed: () => _scanTableAndGoToMenu(context),
+                  ),
 
-                // Optional: show selected table on home (small text)
-                const SizedBox(height: 8),
-                Builder(
-                  builder: (context) {
-                    final table =
-                        context.watch<TableSessionProvider>().tableCode;
-                    if (table == null) return const SizedBox.shrink();
-                    return Text('Selected table: $table');
-                  },
-                ),
+                  // Optional: show selected table on home (small text)
+                  const SizedBox(height: 8),
+                  Builder(
+                    builder: (context) {
+                      final table =
+                          context.watch<TableSessionProvider>().tableCode;
+                      if (table == null) return const SizedBox.shrink();
+                      return Text('Selected table: $table');
+                    },
+                  ),
 
-                const SizedBox(height: 22),
-                _PillActionButton(
-                  icon: Icons.person_outline,
-                  label: loc.viewProfileBtn,
-                  routeName: '/profile',
-                ),
-              ],
+                  const SizedBox(height: 22),
+                  _PillActionButton(
+                    icon: Icons.person_outline,
+                    label: loc.viewProfileBtn,
+                    routeName: '/profile',
+                  ),
+                ],
+              ),
             ),
           ),
         ),

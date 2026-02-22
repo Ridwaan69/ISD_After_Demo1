@@ -4,6 +4,26 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 const kAqua = Color(0xFFBDEDF0);
 const kDeepBlue = Color(0xFF146C72);
 
+Widget statusBadge(String status) {
+  final isCompleted = status == 'completed';
+
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    decoration: BoxDecoration(
+      color: isCompleted ? Colors.green[100] : Colors.orange[100],
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Text(
+      status.toUpperCase(),
+      style: TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.bold,
+        color: isCompleted ? Colors.green[800] : Colors.orange[800],
+      ),
+    ),
+  );
+}
+
 class AdminOrdersScreen extends StatefulWidget {
   const AdminOrdersScreen({super.key});
 
@@ -115,24 +135,45 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
 
   Future<void> _updateStatus(String orderId, String status) async {
     if (orderId.isEmpty) return;
+
     try {
+      // 1️⃣ Show loading dialog
       showDialog(
         context: context,
         barrierDismissible: false,
         builder: (_) => const Center(child: CircularProgressIndicator()),
       );
 
-      await supabase
+      // 2️⃣ Update order status and return updated row
+      final updateResponse = await supabase
           .from('orders')
           .update({'status': status.toLowerCase()})
-          .eq('id', orderId);
+          .eq('id', orderId)
+          .select()
+          .single();
 
-      Navigator.of(context).pop(); // remove loading
+      // 3️⃣ Insert notification for the customer
+      final customerId = updateResponse['user_id'];
+      final orderNumber = updateResponse['order_number'];
+
+      if (customerId != null) {
+        await supabase.from('notifications').insert({
+          'user_id': customerId,
+          'order_id': orderId,
+          'message': 'Your order #$orderNumber has been completed!',
+          'read': false,
+        });
+      }
+
+      // 4️⃣ Close loading dialog
+      Navigator.of(context).pop();
+
+      // 5️⃣ Refresh order list
       setState(() {
         _ordersFuture = _fetchAllOrders();
       });
     } catch (e) {
-      Navigator.of(context).pop();
+      Navigator.of(context).pop(); // remove loading
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('Failed to update status: $e')));
@@ -179,8 +220,8 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
 
               final String currentStatus =
                   _statuses.contains(order['status']?.toString())
-                  ? order['status'].toString()
-                  : 'pending';
+                      ? order['status'].toString()
+                      : 'pending';
               final double total = (order['total'] ?? 0).toDouble();
 
               final Color cardColor = currentStatus == 'completed'
@@ -198,16 +239,35 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
                     horizontal: 16,
                     vertical: 8,
                   ),
-                  title: Text(
-                    'Order #${order['order_number'] ?? 'N/A'}',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: kDeepBlue,
-                    ),
+                  title: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Order #${order['order_number'] ?? 'N/A'}',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: kDeepBlue,
+                        ),
+                      ),
+                      statusBadge(currentStatus),
+                    ],
                   ),
-                  subtitle: Text(
-                    'Total: Rs ${total.toStringAsFixed(2)}',
-                    style: const TextStyle(color: Colors.black87),
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Total: Rs ${total.toStringAsFixed(2)}',
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        Text(
+                          'Items: ${items.length}',
+                          style: const TextStyle(
+                              fontSize: 12, color: Colors.black54),
+                        ),
+                      ],
+                    ),
                   ),
                   children: [
                     Padding(
@@ -216,22 +276,18 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
                         vertical: 4,
                       ),
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           const Text(
-                            'Status:',
+                            'Update Status',
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               color: kDeepBlue,
                             ),
                           ),
-                          const SizedBox(width: 12),
                           DropdownButton<String>(
                             value: currentStatus,
                             underline: Container(),
-                            style: const TextStyle(
-                              color: kDeepBlue,
-                              fontWeight: FontWeight.w600,
-                            ),
                             items: _statuses.map((status) {
                               return DropdownMenuItem<String>(
                                 value: status,
@@ -240,15 +296,12 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
                             }).toList(),
                             onChanged: (value) async {
                               if (value != null) {
-                                final orderId = order['id']?.toString() ?? '';
-                                if (orderId.isEmpty) return;
-
                                 final confirmed = await _confirmStatusChange(
-                                  order['order_number']?.toString() ?? 'N/A',
+                                  order['order_number'].toString(),
                                   value,
                                 );
                                 if (confirmed) {
-                                  _updateStatus(orderId, value);
+                                  _updateStatus(order['id'].toString(), value);
                                 }
                               }
                             },
@@ -263,24 +316,21 @@ class _AdminOrdersScreenState extends State<AdminOrdersScreen> {
                           item['selected_options']?.toString() ?? '';
 
                       return ListTile(
+                        contentPadding: EdgeInsets.zero,
                         title: Text(
                           item['name'] ?? 'Unnamed Item',
-                          style: const TextStyle(color: Colors.black87),
+                          style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         subtitle: Text(
-                          'Qty: ${item['quantity'] ?? 0}' +
-                              (options.isNotEmpty ? ' | $options' : ''),
-                          style: const TextStyle(color: Colors.black54),
+                          'Qty: ${item['quantity'] ?? 0}'
+                          '${options.isNotEmpty ? ' • $options' : ''}',
                         ),
                         trailing: Text(
                           'Rs ${price.toStringAsFixed(2)}',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black87,
-                          ),
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       );
-                    }).toList(),
+                    }),
                   ],
                 ),
               );

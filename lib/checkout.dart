@@ -33,9 +33,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     const currency = 'Rs ';
     const deliveryCharge = 50.0;
     const discount = 0.0;
-    final total =
-        (subtotal + deliveryCharge - discount).clamp(0, double.infinity)
-            as double;
+    final total = (subtotal + deliveryCharge - discount)
+        .clamp(0, double.infinity) as double;
 
     return Scaffold(
       backgroundColor: kAqua,
@@ -48,7 +47,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
         children: [
           const SizedBox(height: 6),
-
           if (tableCode != null && tableCode.isNotEmpty)
             Align(
               alignment: Alignment.centerLeft,
@@ -72,16 +70,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 ),
               ),
             ),
-
           if (tableCode != null && tableCode.isNotEmpty)
             const SizedBox(height: 14),
-
           Text(
             loc.paymentOption,
             style: const TextStyle(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 10),
-
           Row(
             children: [
               Expanded(
@@ -103,9 +98,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               ),
             ],
           ),
-
           const SizedBox(height: 16),
-
           if (_method == PaymentMethod.card)
             Container(
               padding: const EdgeInsets.all(14),
@@ -170,7 +163,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 ],
               ),
             ),
-
           const SizedBox(height: 20),
           Row(
             children: [
@@ -192,7 +184,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             ],
           ),
           const SizedBox(height: 14),
-
           SizedBox(
             height: 50,
             child: FilledButton(
@@ -270,7 +261,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             'user_id': user.id,
                             'total': total,
                             'status': 'pending',
-                            'table_code': tableCode,
                           })
                           .select()
                           .single();
@@ -294,7 +284,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             )
                             .toList();
 
-                        await supabase.from('order_items').insert(itemsToInsert);
+                        await supabase
+                            .from('order_items')
+                            .insert(itemsToInsert);
                       }
                     }
                   } catch (e) {
@@ -470,7 +462,6 @@ class _AddCardScreenState extends State<AddCardScreen> {
                   (v == null || v.trim().isEmpty) ? loc.required : null,
             ),
             const SizedBox(height: 14),
-
             _FieldLabel(loc.cardNumber),
             TextFormField(
               controller: _number,
@@ -485,7 +476,6 @@ class _AddCardScreenState extends State<AddCardScreen> {
                   : null,
             ),
             const SizedBox(height: 14),
-
             Row(
               children: [
                 Expanded(
@@ -531,7 +521,6 @@ class _AddCardScreenState extends State<AddCardScreen> {
                 ),
               ],
             ),
-
             const SizedBox(height: 22),
             SizedBox(
               height: 50,

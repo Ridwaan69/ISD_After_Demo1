@@ -4,7 +4,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:seafeast_demo/admin_orders.dart';
 
-
 // Existing imports
 import 'login.dart';
 import 'signup_screen.dart';
@@ -25,12 +24,13 @@ import 'reserve_table_screen.dart';
 //New imports for Option C features
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'orders.dart';
-import 'admin_orders.dart';
 
 //Imports for option D features
 import 'package:seafeast_demo/table_session_provider.dart';
 import 'package:seafeast_demo/qr_scan_screen.dart';
 
+//for push notification
+import 'package:seafeast_demo/notifications_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,7 +40,7 @@ Future<void> main() async {
     anonKey:
         'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRyZ2ZjdXhkdm51YW5zc21tanJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAxOTc2NDYsImV4cCI6MjA4NTc3MzY0Nn0.LrjOkTaloRCfVzGiQcE7a_Txp30yOLTKK50cRJWglhw', // supabase anon key
   );
-
+  await NotificationService.init();
   runApp(const App());
 }
 
@@ -58,7 +58,9 @@ class App extends StatelessWidget {
         ChangeNotifierProvider(
           create: (_) => LanguageProvider(),
         ), // NEW: Language provider
-        ChangeNotifierProvider(create: (_) => TableSessionProvider()),// NEW: Table session provider for QR code scanning and table association
+        ChangeNotifierProvider(
+            create: (_) =>
+                TableSessionProvider()), // NEW: Table session provider for QR code scanning and table association
       ],
       child: Consumer<LanguageProvider>(
         builder: (context, languageProvider, child) {
@@ -121,7 +123,6 @@ class App extends StatelessWidget {
               '/admin_orders': (_) => const AdminOrdersScreen(),
               //New routes (Option D features)
               '/scan_qr': (context) => const QRScanScreen(),
-
             },
           );
         },
